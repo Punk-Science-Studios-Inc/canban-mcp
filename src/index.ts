@@ -23,9 +23,20 @@ process.on('unhandledRejection', (reason) => console.error('canban-mcp: unhandle
 const board = new Board(RELAY, me.secret)
 board.start()
 
-const server = new McpServer({ name: 'canban', version: '0.1.0' }, { instructions: INSTRUCTIONS })
-registerTools(server, board, me)
-await server.connect(new StdioServerTransport())
+const createServer = () => {
+  const server = new McpServer({ name: 'canban', version: '0.1.0' }, { instructions: INSTRUCTIONS })
+  registerTools(server, board, me)
+  return server
+}
+
+const http = process.argv.includes('--http')
+if (http) {
+  // Loaded only here, so stdio clients don't pay for a web server at startup.
+  const { serveHttp } = await import('./http')
+  await serveHttp(createServer, () => board.connection)
+} else {
+  await createServer().connect(new StdioServerTransport())
+}
 
 const shutdown = () => {
   board.stop()
@@ -33,4 +44,4 @@ const shutdown = () => {
 }
 process.on('SIGINT', shutdown)
 process.on('SIGTERM', shutdown)
-process.stdin.on('close', shutdown)
+if (!http) process.stdin.on('close', shutdown)
