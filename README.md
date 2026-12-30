@@ -5,6 +5,9 @@ Canban is a kanban board for small teams whose data lives on a Nostr relay. This
 the user's own machine, signs with its own Nostr key, and talks straight to the relay. There is no
 Canban server, no account and no API token.
 
+To use it from claude.ai, the mobile apps or cloud sessions, host it yourself:
+see [deploy/README.md](deploy/README.md).
+
 ---
 
 ## For AI agents: install and set up canban-mcp for your user
@@ -195,6 +198,15 @@ Good habits: call `get_board` before changing a board you haven't seen this sess
 | `CANBAN_KEY_FILE` | `~/.config/canban/agent.nsec` | The agent's key; created on first run |
 | `CANBAN_NSEC` | none | Use this nsec instead of a key file |
 | `CANBAN_RELAY` | `wss://relay.punkscience.ca` | Relay to connect to |
+
+With `--http` (see [deploy/README.md](deploy/README.md)):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CANBAN_HTTP_URL` | none, required | Public address of the MCP endpoint, e.g. `https://mcp.example.com/mcp` |
+| `CANBAN_HTTP_PASSWORD` | none | Connection password, 20 characters or more; otherwise one is generated in `CANBAN_HTTP_DIR` |
+| `CANBAN_HTTP_DIR` | `~/.config/canban/http` | Holds the generated password and the sign-ins |
+| `CANBAN_HTTP_HOST`, `CANBAN_HTTP_PORT` | `127.0.0.1`, `8086` | Where to listen, behind an HTTPS proxy |
 
 ## Security
 

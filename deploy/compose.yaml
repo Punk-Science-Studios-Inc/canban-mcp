@@ -1,0 +1,24 @@
+name: canban-mcp
+services:
+  mcp:
+    build: ..
+    restart: unless-stopped
+    environment:
+      CANBAN_HTTP_URL: ${CANBAN_HTTP_URL:?set it in deploy/.env to the public address, e.g. https://mcp.example.com/mcp}
+    ports:
+      # Loopback only: Caddy adds HTTPS in front.
+      - "127.0.0.1:8086:8086"
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  # The agent's key, the connection password and the sign-ins. Losing it means a new npub.
+  data:
