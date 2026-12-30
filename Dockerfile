@@ -3,6 +3,8 @@ FROM node:22-alpine
 COPY dist/canban-mcp.mjs /app/canban-mcp.mjs
 RUN mkdir /data && chown node:node /data
 USER node
+# production: error responses carry no stack trace.
+ENV NODE_ENV=production
 ENV CANBAN_KEY_FILE=/data/agent.nsec CANBAN_HTTP_DIR=/data/http CANBAN_HTTP_HOST=0.0.0.0 CANBAN_HTTP_PORT=8086
 VOLUME /data
 EXPOSE 8086
